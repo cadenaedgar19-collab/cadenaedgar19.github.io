@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edgar Cadena Cybersecurity Portfolio</title>
+<meta name="description" content="Edgar Cadena: IT Service Desk Technician, U.S. Army veteran and cybersecurity student at Houston Community College in Katy, TX, working toward a Cybersecurity Analyst role in SOC operations, threat detection and incident response.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Edgar Cadena, Cybersecurity Portfolio">
+<meta property="og:description" content="IT Service Desk Technician and cybersecurity student working toward a Cybersecurity Analyst role in SOC operations, threat detection and incident response.">
+<meta name="theme-color" content="#ff4a1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4a1c'/%3E%3Cpath d='M32 11 16 17v12c0 10 6.8 19 16 23 9.2-4 16-13 16-23V17z' fill='%23151110'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;700;800&display=swap">
+<style>
+/* VOICE   occasion: a personal site for a U.S. Army veteran moving into cybersecurity; plain-spoken and confident
+   IDEA    a security access badge on a lanyard, with the holder's file laid out behind it
+   PICTURE the badge hanging in a vermilion field: photo, name, service, focus areas, chip and barcode
+   COLOUR  white ground, black ink, vermilion #ff4a1c in solid fields (hero, word cloud, contact), a black band for projects
+   TYPE    Sofia Sans Condensed 800 for names, headings and figures; Instrument Sans for reading
+   LAYOUT  laptop: badge column left, huge stacked name and actions right; phone: name, badge band, actions */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#151110,#f6f0ea);--muted:light-dark(#5b544e,#b9aea5);--rule:light-dark(#e4ded8,#2f2723);--panel:light-dark(#f6f3f1,#1a1411);--red:light-dark(#ff4a1c,#f2481d);--red-deep:light-dark(#cf3610,#a32c0d);--on-red:#151110;--band:light-dark(#151110,#1d1714);--card:light-dark(#211a17,#272019);--focus:var(--red);--display:"Sofia Sans Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;--text:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,dl,dd,figure,blockquote{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--red)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h3{font:600 20px/1.3 var(--text)}
+.skip{position:absolute;left:16px;top:-64px;z-index:30;padding:12px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.red{background:var(--red);color:var(--on-red);--muted:var(--on-red);--rule:var(--on-red);--focus:var(--on-red)}
+.red a:hover{text-decoration-color:currentColor}
+.dark{background:var(--band);color:#f6f0ea;--ink:#f6f0ea;--muted:#b9aea5;--rule:#3d332e}
+.soft{background:var(--panel)}
+.ticks li{position:relative;padding-left:22px;margin-bottom:9px}
+.ticks li::before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px;background:var(--red);transform:rotate(45deg)}
+.red .ticks li::before{background:var(--on-red)}
+.tag{display:inline-block;padding:5px 9px;border:1px solid var(--rule);border-radius:6px;font:600 13px/1 var(--text);color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid currentColor;border-radius:999px;font:600 16px/1 var(--text);text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--red);border-color:var(--red);color:var(--on-red)}
+
+/* header */
+.top{position:relative;z-index:10;padding-inline:max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--rule)}
+.top-in{display:flex;align-items:center;gap:16px;padding-block:10px}
+.mark{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--red);color:var(--on-red);font:800 21px/1 var(--display);text-decoration:none}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--muted);font:500 15px/1 var(--text);text-decoration:none}
+.nav a:hover{color:var(--ink);background:var(--panel)}
+.nav a.go{margin-left:6px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.nav a.go:hover{background:var(--red);color:var(--on-red)}
+@media(min-width:900px){.top{position:sticky;top:0}}
+@media(max-width:899px){.nav{margin-left:0;padding-right:36px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "pic" "act"}
+.hero-title{grid-area:title;padding:32px max(5vw,16px) 28px}
+.name{font:800 clamp(68px,11vw,164px)/.84 var(--display);letter-spacing:-.025em}
+.name span{display:block}
+.lead{margin-top:22px;max-width:38ch;font:500 20px/1.45 var(--text)}
+.hero-pic{grid-area:pic;display:flex;justify-content:center;padding:0 16px 56px;background:var(--red)}
+.hero-act{grid-area:act;padding:28px max(5vw,16px) 48px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.bg-row{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule)}
+.bg-row p{font-size:14px;color:var(--muted)}
+.bg-row ul{display:flex;flex-wrap:wrap;gap:2px 28px;margin-top:6px}
+.bg-row li{font:700 30px/1.15 var(--display);letter-spacing:-.01em}
+@media(min-width:860px){
+.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:"pic ." "pic title" "pic act" "pic .";min-height:min(calc(100svh - 65px),900px)}
+.hero-title{padding:40px max(5vw,16px) 0 clamp(28px,4.5vw,72px)}
+.hero-act{padding:30px max(5vw,16px) 40px clamp(28px,4.5vw,72px)}
+.hero-pic{padding:0 24px 64px}
+}
+
+/* badge */
+.hang{display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:50% 0}
+.strap{width:30px;height:clamp(64px,11vh,124px);background:#151110 repeating-linear-gradient(135deg,rgb(255 255 255/.08) 0 2px,transparent 2px 7px);box-shadow:inset 4px 0 rgb(255 255 255/.07),inset -4px 0 rgb(0 0 0/.4)}
+.clip{position:relative;z-index:2;width:40px;height:34px;margin-bottom:-24px;border:1px solid #5e5f63;border-radius:7px 7px 10px 10px;background:linear-gradient(90deg,#86878c,#ececef 38%,#c4c5ca 64%,#76777c)}
+.clip::after{content:"";position:absolute;left:9px;right:9px;top:8px;height:7px;border-radius:4px;background:#47484c}
+.badge{container-type:inline-size;position:relative;width:min(340px,100%);padding-bottom:18px;border-radius:18px;background:#fdfbf9;color:#151110;box-shadow:16px 18px 0 var(--red-deep);overflow:hidden}
+.b-top{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;height:66px;padding:0 18px 12px;background:#151110;color:#f3ece6}
+.slot{position:absolute;left:50%;top:11px;width:62px;height:12px;margin-left:-31px;border-radius:6px;background:var(--red)}
+.b-top p{font:600 13px/1 var(--text)}
+.b-top svg{flex:none;width:22px;height:22px}
+.b-id{display:grid;grid-template-columns:44% minmax(0,1fr);gap:16px;padding:18px 18px 0}
+.photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#d8cfc8}
+.b-name{font:800 clamp(28px,11.5cqi,40px)/.92 var(--display);letter-spacing:-.015em}
+.b-role{margin-top:10px;font:500 14px/1.3 var(--text);color:#5b544e}
+.chip{display:block;width:46px;height:36px;margin-top:16px;border:1px solid #a8853b;border-radius:7px;background:linear-gradient(90deg,transparent 31%,rgb(120 88 25/.55) 31% 33%,transparent 33% 67%,rgb(120 88 25/.55) 67% 69%,transparent 69%),linear-gradient(transparent 46%,rgb(120 88 25/.55) 46% 54%,transparent 54%),linear-gradient(135deg,#f6dc95,#cfa94f 55%,#efd27d)}
+.b-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 18px 0;padding-top:14px;border-top:1px solid #e4ded8}
+.b-fields dt,.b-l{font:500 13px/1.2 var(--text);color:#6a625b}
+.b-fields dd{margin-top:4px;font:700 clamp(15px,5.4cqi,19px)/1.1 var(--display)}
+.b-focus{margin:14px 18px 0}
+.b-focus ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.b-focus li{padding:7px 9px;border-radius:6px;background:#ff4a1c;color:#151110;font:600 13px/1 var(--text)}
+.barcode{display:block;width:calc(100% - 36px);height:34px;margin:16px 18px 0;fill:#151110}
+@keyframes swing{0%{transform:rotate(5deg)}20%{transform:rotate(-3.6deg)}40%{transform:rotate(2.2deg)}58%{transform:rotate(-1.2deg)}74%{transform:rotate(.6deg)}88%{transform:rotate(-.2deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:no-preference){.hang{animation:swing 3.2s cubic-bezier(.37,0,.32,1) .15s both}html{scroll-behavior:smooth}}
+
+/* section heads */
+.head{display:grid;gap:14px 56px;margin-bottom:clamp(32px,4vw,52px)}
+.head h2,.h2{font:800 clamp(40px,4.8vw,58px)/1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.head p{max-width:62ch;color:var(--muted)}
+.head p.say,.say{max-width:62ch;color:var(--ink);font:500 clamp(18px,1.6vw,20px)/1.55 var(--text)}
+.nw{white-space:nowrap}
+@media(min-width:900px){.head{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}.head.tall{align-items:start}}
+
+/* about */
+.about-top{display:grid;gap:28px 56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.about-top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"h s" "g s";align-items:start}.about-top>.h2{grid-area:h}.about-top>.say{grid-area:s}.about-top>.goal{grid-area:g;margin-top:12px}}
+.about-row{display:grid;gap:40px 48px;grid-template-columns:minmax(0,1fr);margin-top:clamp(44px,5vw,64px)}
+@media(min-width:700px){.about-row{grid-template-columns:repeat(2,minmax(0,1fr))}.about-row .model{grid-column:1/-1;grid-row:1}}
+@media(min-width:1000px){.about-row{grid-template-columns:repeat(3,minmax(0,1fr))}.about-row .model{grid-column:auto;grid-row:auto}}
+.blk{padding-top:16px;border-top:2px solid var(--ink)}
+.blk h3{margin-bottom:12px}
+.goal p,.quote p{max-width:26ch;font:700 clamp(25px,2.5vw,31px)/1.12 var(--display);letter-spacing:-.01em}
+.who{margin-bottom:10px;font-weight:600}
+.who span{margin-left:6px;color:var(--muted);font-weight:400}
+.by{margin-top:8px;font-size:14px;color:var(--muted)}
+.reflect{margin-top:14px;max-width:52ch}
+.links a{font-weight:500}
+
+/* word cloud */
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 24px;max-width:1120px;margin-inline:auto;font-family:var(--display);line-height:1.1;letter-spacing:-.01em;text-align:center}
+.w1{font-size:19px;font-weight:600}
+.w2{font-size:24px;font-weight:600}
+.w3{font-size:31px;font-weight:700}
+.w4{font-size:clamp(32px,4vw,42px);font-weight:800}
+.w5{font-size:clamp(38px,6vw,64px);font-weight:800}
+.hot{color:#fff}
+@media(max-width:600px){.cloud{gap:4px 16px}.w1{font-size:16px}.w2{font-size:19px}.w3{font-size:23px}.w4{font-size:27px}.w5{font-size:33px}}
+
+/* education */
+.edu{display:grid;gap:40px 56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.edu{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.school{font-weight:600;color:var(--muted)}
+.deg-name{margin-top:6px;font:800 clamp(30px,3.2vw,40px)/1.02 var(--display);letter-spacing:-.015em}
+.spec{margin-top:8px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:26px}
+.facts div{padding-top:10px;border-top:1px solid var(--rule)}
+.facts dt{font-size:14px;color:var(--muted)}
+.facts dd{font:700 24px/1.15 var(--display)}
+.courses h3{margin-bottom:10px}
+.courses li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 0;border-bottom:1px solid var(--rule);font-weight:500}
+.courses li:first-child{border-top:1px solid var(--rule)}
+.reqs{margin-top:clamp(40px,5vw,64px)}
+.reqs h3{margin-bottom:14px}
+.req{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.req{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.req{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.req li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;line-height:1.3;font-weight:500}
+.ck{flex:none;width:20px;height:20px}
+
+/* skills */
+.skills{display:grid;gap:40px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-tools{grid-column:1/-1}}
+@media(min-width:1100px){.skills{grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr)}.sk-tools{grid-column:auto}}
+.skills h3{margin-bottom:14px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tools li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;min-height:60px;padding:12px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);font:700 22px/1.1 var(--display)}
+.skills .ticks li{margin-bottom:12px;font-size:18px}
+
+/* projects */
+.sub{margin:clamp(44px,5vw,68px) 0 18px;font:800 clamp(28px,2.8vw,34px)/1.05 var(--display);letter-spacing:-.015em}
+.sub.first{margin-top:0}
+.feat,.two,.three{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.feat{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.proj{display:flex;flex-direction:column;padding:clamp(22px,2.6vw,32px);border:1px solid var(--rule);border-radius:18px;background:var(--card)}
+.proj h4{font:800 clamp(24px,2.2vw,28px)/1.05 var(--display);letter-spacing:-.015em}
+.feat h4{font-size:clamp(28px,2.8vw,36px)}
+.proj>.ticks{margin-top:18px}
+.lab-proj>.ticks{columns:2;column-gap:28px}
+.lab-proj>.ticks li{break-inside:avoid}
+@media(max-width:600px){.lab-proj>.ticks{columns:1}}
+.big{margin-top:auto;padding-top:28px;font:800 clamp(76px,9vw,128px)/.84 var(--display);letter-spacing:-.03em;color:var(--red)}
+.big-l{margin-top:10px;max-width:28ch;font-weight:600}
+.pdl dt{margin-top:18px;font-size:14px;color:var(--muted)}
+.pdl dd{margin-top:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills li{padding:8px 11px;border:1px solid var(--rule);border-radius:7px;background:rgb(255 255 255/.06);font:600 14px/1 var(--text)}
+.lab{margin-top:20px;padding:14px 16px;border:1px dashed #5a4d46;border-radius:14px}
+.lab-host{font-size:14px;color:var(--muted)}
+.lab-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(20px,52px) minmax(0,1fr) minmax(20px,52px) minmax(0,1fr);align-items:center;margin-top:8px}
+.node{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.node svg{flex:none;width:56px;height:56px;color:#f6f0ea}
+.node b{display:block;font:700 18px/1.1 var(--display)}
+.node span{display:block;margin-top:2px;font-size:13px;line-height:1.3;color:var(--muted)}
+.wire{position:relative;height:2px;background:#76685f}
+.wire::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--red);transform:rotate(45deg)}
+.lab-scan{margin-top:14px;padding-top:12px;border-top:1px dashed #5a4d46;font-size:14px;color:#e8dfd8}
+.ic-b{fill:#2b231f}
+.ic-r{fill:var(--red)}
+.ic-sr{fill:none;stroke:var(--red)}
+@media(max-width:520px){.lab-row{grid-template-columns:minmax(0,1fr)}.wire{width:2px;height:22px;margin-left:27px}.node{flex-direction:row;gap:14px;text-align:left}}
+
+/* reflections */
+.flow{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+.flow>li{position:relative;padding-top:16px;border-top:2px solid var(--ink)}
+.flow h3{margin-bottom:12px}
+@media(min-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.flow{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.flow>li{padding-right:28px}.flow>li+li{padding-left:24px}.flow>li+li::before{content:"";position:absolute;left:-1px;top:-10px;border-style:solid;border-width:9px 0 9px 13px;border-color:transparent transparent transparent var(--red)}}
+
+/* certifications */
+.certs{display:grid;gap:32px 40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.certs{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+.certs h3{margin-bottom:14px}
+.earned{display:flex;flex-direction:column;gap:12px;min-height:232px;padding:24px 26px;border-radius:18px;background:var(--red);color:var(--on-red)}
+.earned svg{width:56px;height:56px}
+.earned b{margin-top:auto;font:800 clamp(28px,2.6vw,34px)/1.02 var(--display);letter-spacing:-.015em}
+.earned p{font-weight:600}
+.plan{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:520px){.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan li{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:109px;padding:18px 20px;border:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:16px;background:var(--bg)}
+.plan p{font-size:14px;color:var(--muted)}
+.plan b{font:800 24px/1.05 var(--display)}
+.training{margin-top:clamp(40px,5vw,60px)}
+.training h3{margin-bottom:14px}
+.train{display:grid;gap:12px 28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.train{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.train li{padding-top:12px;border-top:2px solid var(--ink);font-weight:600}
+
+/* documents */
+.docs{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.doc{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:12px 20px;border:1px solid var(--rule);border-radius:6px;background:var(--panel)}
+.doc::before{content:"";position:absolute;top:-1px;right:-1px;width:22px;height:22px;border-bottom-left-radius:4px;background:linear-gradient(225deg,var(--bg) 0 50%,color-mix(in srgb,var(--ink) 14%,var(--panel)) 50%)}
+.doc b{font:700 clamp(19px,1.7vw,22px)/1.15 var(--display);hyphens:auto;overflow-wrap:break-word}
+.doc a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600}
+.lines{display:none}
+@media(min-width:1000px){
+.docs{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.doc{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;aspect-ratio:3/4;padding:22px 20px 10px}
+.doc::before{width:30px;height:30px}
+.lines{display:block;flex:1;align-self:stretch;margin:12px 0 4px;background:repeating-linear-gradient(transparent 0 15px,color-mix(in srgb,var(--ink) 13%,transparent) 15px 16px)}
+}
+
+/* contact */
+.contact{display:grid;gap:36px 56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.contact{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.contact h2{font:800 clamp(52px,7.5vw,104px)/.88 var(--display);letter-spacing:-.025em}
+.contact .say{margin-top:18px;max-width:30ch;font:500 20px/1.45 var(--text)}
+.cl{display:grid;gap:0 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cl>div{padding:12px 0 20px;border-top:2px solid var(--on-red)}
+.cl .wide{grid-column:1/-1}
+.cl dt{font-size:14px;font-weight:600}
+.cl dd{margin-top:4px;font:800 clamp(22px,2.6vw,32px)/1.1 var(--display);overflow-wrap:anywhere}
+.cl .wide dd{font-size:clamp(28px,4vw,48px)}
+.cl a{text-decoration-thickness:2px}
+.copy{display:block;margin-top:14px;min-height:44px;padding:0 18px;border:2px solid var(--on-red);border-radius:999px;background:transparent;color:var(--on-red);font:600 15px/1 var(--text);cursor:pointer}
+.copy:hover{background:var(--on-red);color:#fdfbf9}
+@media(max-width:520px){.cl{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+.foot{padding:20px max(5vw,16px);background:var(--band);color:#f6f0ea;--focus:#f6f0ea}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;font-size:15px}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body>
+<!-- Edit any text directly in this file. Each section is marked with a comment like the one below. -->
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ck" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" style="fill:var(--red)"/><path d="m5.8 10.3 2.7 2.7 5.6-5.8" style="fill:none;stroke:var(--on-red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/></symbol></svg>
+
+<header class="top">
+  <div class="top-in wrap">
+    <a class="mark" href="#top" aria-label="Edgar Cadena, back to top">EC</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#reflections">Reflections</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#documents">Documents</a>
+      <a class="go" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===== Introduction ===== -->
+<section class="hero" id="top" aria-labelledby="name">
+  <div class="hero-title">
+    <h1 class="name" id="name"><span>Edgar</span> <span>Cadena</span></h1>
+    <p class="lead">IT Service Desk Technician and cybersecurity student at Houston Community College, working toward a career as a Cybersecurity Analyst.</p>
+  </div>
+  <div class="hero-pic">
+    <div class="hang">
+      <div class="strap" aria-hidden="true"></div>
+      <div class="clip" aria-hidden="true"></div>
+      <div class="badge" role="group" aria-label="ID badge">
+        <div class="b-top">
+          <span class="slot" aria-hidden="true"></span>
+          <p>Cybersecurity portfolio</p>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#ff4a1c"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="#151110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="b-id">
+          <img class="photo" src="data:image/jpeg;base64,
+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
+/IgJ22u3/U//2Q==
+" alt="Edgar Cadena" width="320" height="400">
+          <div>
+            <p class="b-name">Edgar<br>Cadena</p>
+            <p class="b-role">Cybersecurity student</p>
+            <span class="chip" aria-hidden="true"></span>
+          </div>
+        </div>
+        <dl class="b-fields">
+          <div><dt>Service</dt><dd>U.S. Army veteran</dd></div>
+          <div><dt>Based in</dt><dd>Katy, TX</dd></div>
+          <div><dt>Class of</dt><dd>2027</dd></div>
+        </dl>
+        <div class="b-focus">
+          <p class="b-l">Focus</p>
+          <ul><li>SOC operations</li><li>Threat detection</li><li>Incident response</li></ul>
+        </div>
+        <svg class="barcode" viewBox="0 0 232 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="
+M0 0h1v40h-1zM4 0h1v40h-1zM6 0h3v40h-3zM11 0h4v40h-4zM18 0h3v40h-3zM23 0h2v40h-2zM27 0h1v40h-1zM30 0h1v40h-1zM33 0h3v40h-3zM37 0h3v40h-3zM42 0h1v40h-1zM44 0h1v40h-1zM47 0h2v40h-2zM51 0h1v40h-1z
+M54 0h4v40h-4zM60 0h1v40h-1zM64 0h2v40h-2zM69 0h1v40h-1zM73 0h1v40h-1zM76 0h2v40h-2zM79 0h4v40h-4zM85 0h4v40h-4zM90 0h1v40h-1zM94 0h1v40h-1zM96 0h1v40h-1zM100 0h2v40h-2zM103 0h4v40h-4zM109 0h1v40h-1z
+M111 0h1v40h-1zM115 0h1v40h-1zM119 0h1v40h-1zM122 0h1v40h-1zM124 0h1v40h-1zM126 0h2v40h-2zM129 0h2v40h-2zM132 0h2v40h-2zM136 0h1v40h-1zM140 0h1v40h-1zM143 0h1v40h-1zM145 0h3v40h-3zM150 0h3v40h-3zM155 0h2v40h-2z
+M159 0h2v40h-2zM164 0h4v40h-4zM171 0h2v40h-2zM175 0h4v40h-4zM182 0h2v40h-2zM186 0h2v40h-2zM190 0h1v40h-1zM192 0h2v40h-2zM196 0h3v40h-3zM201 0h1v40h-1zM204 0h3v40h-3zM209 0h1v40h-1zM211 0h1v40h-1zM215 0h2v40h-2z
+M219 0h3v40h-3zM224 0h2v40h-2zM228 0h1v40h-1z"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="hero-act">
+    <div class="ctas">
+      <a class="btn solid" href="mailto:cadenaedgar19@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/edgar-cadena-94702b335/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/cadenaedgar19-collab" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="bg-row">
+      <p>Background</p>
+      <ul><li>U.S. Army</li><li>Comcast</li><li>Mattress Firm</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="band" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="about-top">
+      <h2 class="h2" id="about-h">About me</h2>
+      <p class="say">I am an IT Service Desk Technician and cybersecurity student with hands-on experience supporting enterprise systems, troubleshooting hardware/software issues, and maintaining operational stability across thousands of endpoints. My background in the U.S. Army, Comcast, and Mattress Firm has shaped me into a disciplined, detail-oriented technician who thrives in fast-paced environments and enjoys solving complex technical problems.</p>
+      <div class="blk goal">
+        <h3>Career goal</h3>
+        <p>To become a Cybersecurity Analyst specializing in SOC operations, threat detection, and incident response.</p>
+      </div>
+    </div>
+    <div class="about-row">
+      <div class="blk">
+        <h3>Organizations and involvement</h3>
+        <ul class="ticks">
+          <li>HCC Cybersecurity Club</li>
+          <li>Veteran Student Organization</li>
+          <li>Community Tech Literacy Workshops</li>
+        </ul>
+      </div>
+      <div class="blk model">
+        <h3>Role model</h3>
+        <p class="who">Kevin Mitnick<span>Cybersecurity expert</span></p>
+        <blockquote class="quote"><p>“…influencing a person to do something that allows the hacker to gain access…”</p></blockquote>
+        <p class="by">Mitnick, on the key to social engineering</p>
+        <p class="reflect">His transformation from hacker to security consultant inspires me to use my skills ethically to protect organizations.</p>
+      </div>
+      <div class="blk">
+        <h3>Cybersecurity competitions and workshops</h3>
+        <ul class="ticks links">
+          <li><a href="#ndg">NDG Labs</a></li>
+          <li><a href="#xp">XP Cyber Challenges</a></li>
+          <li><a href="#cyberops">CyberOps Course Projects</a></li>
+          <li><a href="#ncl">NCL Practice Gym</a></li>
+          <li><a href="#training">HCC Cybersecurity Workshops</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Word cloud ===== -->
+<section class="band red" id="words" aria-labelledby="words-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="words-h">Word cloud</h2>
+      <p>Each term is sized by how often it comes up across this portfolio: coursework, tools, labs and projects.</p>
+    </div>
+    <ul class="cloud">
+      <li class="w1" title="Comes up 1 time">pfSense</li>
+      <li class="w1" title="Comes up 1 time">Threat hunting</li>
+      <li class="w1" title="Comes up 1 time">Team collaboration</li>
+      <li class="w1" title="Comes up 1 time">Scripting</li>
+      <li class="w1" title="Comes up 1 time">OSINT</li>
+      <li class="w1" title="Comes up 1 time">Nessus</li>
+      <li class="w1" title="Comes up 1 time">Identity &amp; access management</li>
+      <li class="w1" title="Comes up 1 time">Event Viewer</li>
+      <li class="w1" title="Comes up 1 time">Enumeration</li>
+      <li class="w1" title="Comes up 1 time">Containment</li>
+      <li class="w2" title="Comes up 2 times">Wireshark</li>
+      <li class="w2" title="Comes up 2 times">Virtual machines</li>
+      <li class="w2" title="Comes up 2 times">Sysinternals</li>
+      <li class="w2" title="Comes up 2 times">Problem-solving</li>
+      <li class="w2" title="Comes up 2 times">Kali Linux</li>
+      <li class="w2" title="Comes up 2 times">Communication</li>
+      <li class="w3" title="Comes up 3 times">Log analysis</li>
+      <li class="w3" title="Comes up 3 times">Active Directory</li>
+      <li class="w4" title="Comes up 4 times">Incident response</li>
+      <li class="w4" title="Comes up 4 times">CyberOps</li>
+      <li class="w5" title="Comes up 6 times">Linux</li>
+      <li class="w5 hot" title="Comes up 8 times">Hands-on labs</li>
+      <li class="w5 hot" title="Comes up 11 times">Networking</li>
+      <li class="w5 hot" title="Comes up 7 times">Vulnerability scanning</li>
+      <li class="w4" title="Comes up 5 times">SOC operations</li>
+      <li class="w4" title="Comes up 4 times">Documentation</li>
+      <li class="w4" title="Comes up 4 times">Packet analysis</li>
+      <li class="w3" title="Comes up 3 times">Firewall rules</li>
+      <li class="w2" title="Comes up 2 times">Bash</li>
+      <li class="w2" title="Comes up 2 times">Endpoint security</li>
+      <li class="w2" title="Comes up 2 times">PowerShell</li>
+      <li class="w2" title="Comes up 2 times">Remediation</li>
+      <li class="w2" title="Comes up 2 times">Troubleshooting</li>
+      <li class="w2" title="Comes up 2 times">Windows Server</li>
+      <li class="w1" title="Comes up 1 time">Analytical thinking</li>
+      <li class="w1" title="Comes up 1 time">Digital forensics</li>
+      <li class="w1" title="Comes up 1 time">Ethical hacking</li>
+      <li class="w1" title="Comes up 1 time">Group Policy</li>
+      <li class="w1" title="Comes up 1 time">Malware investigation</li>
+      <li class="w1" title="Comes up 1 time">Nmap</li>
+      <li class="w1" title="Comes up 1 time">Password cracking</li>
+      <li class="w1" title="Comes up 1 time">System hardening</li>
+      <li class="w1" title="Comes up 1 time">Threat detection</li>
+      <li class="w1" title="Comes up 1 time">Time management</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Education & coursework ===== -->
+<section class="band" id="education" aria-labelledby="edu-h">
+  <div class="wrap">
+    <div class="head tall">
+      <h2 id="edu-h">Education and coursework</h2>
+      <p class="say">My coursework has given me hands-on experience with network defense, system hardening, packet analysis, and vulnerability identification. Through labs and guided exercises, I learned how cybersecurity concepts apply to real-world environments, including SOC workflows, incident response, and secure system administration.</p>
+    </div>
+    <div class="edu">
+      <div class="degree">
+        <p class="school">Houston Community College</p>
+        <h3 class="deg-name">AAS – Computer Systems &amp; Networking</h3>
+        <p class="spec">Cybersecurity specialization</p>
+        <dl class="facts">
+          <div><dt>Class rank</dt><dd>Sophomore</dd></div>
+          <div><dt>Expected graduation</dt><dd>2027</dd></div>
+          <div><dt>TSI status, math</dt><dd>Exempt</dd></div>
+          <div><dt>TSI status, reading and writing</dt><dd>Exempt</dd></div>
+        </dl>
+      </div>
+      <div class="courses">
+        <h3>Relevant coursework</h3>
+        <ul>
+          <li>Introduction to Cybersecurity</li>
+          <li>Networking Fundamentals</li>
+          <li>Operating Systems</li>
+          <li>CyberOps</li>
+          <li>Ethical Hacking <span class="tag">Upcoming</span></li>
+          <li>Digital Forensics <span class="tag">Upcoming</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="reqs">
+      <h3>Academic requirement completion</h3>
+      <ul class="req">
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Student Success</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Mathematics</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Written Communication</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Humanities / Fine Arts</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Social &amp; Behavioral Sciences</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>First Semester</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Second Semester</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Third Semester</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Second Year, First Semester</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Second Year, Second Semester</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Capstone</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Workforce Residency</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Degree Residency</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Minimum Academic Hours</li>
+        <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg>Overall GPA Requirement</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Cybersecurity skills ===== -->
+<section class="band soft" id="skills" aria-labelledby="skills-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="skills-h">Cybersecurity skills</h2>
+      <p>The tools I use, the security domains I study, and the professional skills I bring to a team.</p>
+    </div>
+    <div class="skills">
+      <div class="sk-tools">
+        <h3>Technical skills</h3>
+        <ul class="tools">
+          <li>Wireshark</li>
+          <li>Nmap</li>
+          <li>Nessus Essentials</li>
+          <li>Kali Linux</li>
+          <li>Windows Server</li>
+          <li>Active Directory</li>
+          <li>pfSense Firewall</li>
+          <li>Sysinternals Suite</li>
+          <li>PowerShell <span class="tag">Beginner</span></li>
+          <li>Bash <span class="tag">Beginner</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Security domains</h3>
+        <ul class="ticks">
+          <li>Network Security</li>
+          <li>Endpoint Security</li>
+          <li>SOC Fundamentals</li>
+          <li>Identity &amp; Access Management</li>
+          <li>Vulnerability Management</li>
+          <li>Incident Response</li>
+          <li>Log Analysis</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Professional skills</h3>
+        <ul class="ticks">
+          <li>Documentation</li>
+          <li>Analytical Thinking</li>
+          <li>Team Collaboration</li>
+          <li>Communication</li>
+          <li>Problem-Solving</li>
+          <li>Time Management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Projects & hands-on experience ===== -->
+<section class="band dark" id="projects" aria-labelledby="proj-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="proj-h">Projects and <span class="nw">hands-on</span> experience</h2>
+      <p>Independent projects first, then CyberOps course work, guided labs and competition practice.</p>
+    </div>
+
+    <h3 class="sub first">Independent projects</h3>
+    <div class="feat">
+      <article class="proj lab-proj" id="home-lab">
+        <h4>Home Cyber Lab</h4>
+        <figure class="lab" aria-label="Lab layout: a Kali Linux machine, firewall rules and a Windows Server running Active Directory, inside one multi-VM environment">
+          <figcaption class="lab-host">Multi-VM environment</figcaption>
+          <div class="lab-row">
+            <div class="node">
+              <svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><rect class="ic-b" x="5" y="8" width="46" height="31" rx="4" stroke="currentColor" stroke-width="2"/><path class="ic-sr" d="m14 18 6 5-6 5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="ic-sr" d="M23 29h10" stroke-width="2.6" stroke-linecap="round"/><path d="M28 39v8M20 48h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <div><b>Kali Linux</b><span>AD attacks</span></div>
+            </div>
+            <span class="wire" aria-hidden="true"></span>
+            <div class="node">
+              <svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><rect class="ic-b" x="5" y="10" width="46" height="36" rx="3" stroke="currentColor" stroke-width="2"/><rect class="ic-r" x="29" y="22" width="12" height="12"/><path d="M5 22h46M5 34h46M19 10v12M37 10v12M13 22v12M29 22v12M41 22v12M19 34v12M37 34v12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <div><b>Firewall</b><span>Rules</span></div>
+            </div>
+            <span class="wire" aria-hidden="true"></span>
+            <div class="node">
+              <svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><rect class="ic-b" x="14" y="4" width="28" height="48" rx="4" stroke="currentColor" stroke-width="2"/><path d="M20 14h16M20 21h16M20 28h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle class="ic-r" cx="28" cy="42" r="3.2"/></svg>
+              <div><b>Windows Server</b><span>Active Directory, GPOs</span></div>
+            </div>
+          </div>
+          <p class="lab-scan">Vulnerability scanning and remediation, documented</p>
+        </figure>
+        <ul class="ticks">
+          <li>Multi-VM environment with Windows Server and Kali Linux</li>
+          <li>Active Directory, GPOs and firewall rules</li>
+          <li>AD attacks and defenses</li>
+          <li>Vulnerability scanning and remediation</li>
+          <li>Remediation documentation</li>
+        </ul>
+      </article>
+      <article class="proj pos" id="pos-review">
+        <h4>POS System Security Review</h4>
+        <ul class="ticks">
+          <li>Identified recurring POS vulnerabilities</li>
+          <li>Documented secure configuration recommendations</li>
+        </ul>
+        <p class="big">3,000+</p>
+        <p class="big-l">stores where I supported system stability</p>
+      </article>
+    </div>
+
+    <h3 class="sub" id="cyberops">CyberOps course projects</h3>
+    <div class="two">
+      <article class="proj">
+        <h4>Network Traffic Analysis</h4>
+        <dl class="pdl">
+          <dt>Tools</dt>
+          <dd><ul class="pills"><li>Wireshark</li></ul></dd>
+          <dt>What I learned</dt>
+          <dd><ul class="ticks"><li>Packet inspection</li><li>Protocol analysis</li><li>Identifying suspicious traffic</li></ul></dd>
+        </dl>
+      </article>
+      <article class="proj">
+        <h4>Incident Response Simulation</h4>
+        <dl class="pdl">
+          <dt>Tools</dt>
+          <dd><ul class="pills"><li>Sysinternals</li><li>Event Viewer</li></ul></dd>
+          <dt>What I learned</dt>
+          <dd><ul class="ticks"><li>Malware investigation</li><li>Process tracing</li><li>Containment strategies</li></ul></dd>
+        </dl>
+      </article>
+    </div>
+
+    <h3 class="sub">Labs and challenges</h3>
+    <div class="three">
+      <article class="proj" id="ndg">
+        <h4>NDG Guided Labs</h4>
+        <ul class="ticks"><li>Linux command line</li><li>Networking basics</li><li>System administration</li><li>Security fundamentals</li></ul>
+      </article>
+      <article class="proj" id="xp">
+        <h4>XP Cyber Challenges</h4>
+        <ul class="ticks"><li>Password cracking</li><li>Log analysis</li><li>Vulnerability identification</li><li>OSINT challenges</li></ul>
+      </article>
+      <article class="proj" id="ncl">
+        <h4>NCL / Cyber Skyline</h4>
+        <ul class="ticks"><li>Practice gym challenges</li><li>Network scanning</li><li>Enumeration</li><li>Basic exploitation</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Reflections & lessons learned ===== -->
+<section class="band" id="reflections" aria-labelledby="ref-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="ref-h">Reflections and lessons learned</h2>
+      <p>What was hard, how I worked through it, what I can do now, and what I’m improving next.</p>
+    </div>
+    <ol class="flow">
+      <li><h3>Challenges</h3><ul class="ticks"><li>Understanding packet analysis</li><li>Learning Linux commands</li><li>Troubleshooting VM networking issues</li></ul></li>
+      <li><h3>How I overcame them</h3><ul class="ticks"><li>Consistent practice</li><li>Tutorials</li><li>Asking questions</li><li>Repeating labs</li></ul></li>
+      <li><h3>Skills gained</h3><ul class="ticks"><li>Packet analysis</li><li>Linux navigation</li><li>Vulnerability scanning</li><li>Log interpretation</li><li>SOC fundamentals</li></ul></li>
+      <li><h3>Areas for improvement</h3><ul class="ticks"><li>PowerShell &amp; Bash scripting</li><li>Advanced SOC workflows</li><li>Threat hunting techniques</li></ul></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== Certifications & training ===== -->
+<section class="band soft" id="certifications" aria-labelledby="cert-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="cert-h">Certifications and training</h2>
+      <p>One certification earned and four more in progress or planned, plus the workshops and labs I train with.</p>
+    </div>
+    <div class="certs">
+      <div>
+        <h3>Current certification</h3>
+        <div class="earned">
+          <svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><circle cx="28" cy="28" r="23" fill="#151110" stroke="#151110" stroke-width="7" stroke-dasharray="3.2 3.1"/><path d="m18 28.5 6.6 6.6L38.5 21" fill="none" stroke="#ff4a1c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>Information Technology Certification</b>
+          <p>My Computer Career</p>
+        </div>
+      </div>
+      <div>
+        <h3>In progress or planned</h3>
+        <ul class="plan">
+          <li><p>CompTIA</p><b>Security+</b></li>
+          <li><p>CompTIA</p><b>Network+</b></li>
+          <li><p>Google</p><b>Cybersecurity Certificate</b></li>
+          <li><p>Splunk</p><b>Core User Certification</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="training" id="training">
+      <h3>Workshops and training</h3>
+      <ul class="train">
+        <li>HCC Cybersecurity Workshops</li>
+        <li>NDG Linux &amp; Networking Labs</li>
+        <li>CyberOps training modules</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Supporting documents ===== -->
+<section class="band" id="documents" aria-labelledby="docs-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="docs-h">Supporting documents</h2>
+      <p>Available on request. Each link starts an email to me asking for a PDF copy.</p>
+    </div>
+    <!-- To post a PDF instead: upload it to this repository (for example docs/resume.pdf),
+         then change that document's link to href="docs/resume.pdf" and its text to "Open PDF". -->
+    <ul class="docs">
+      <li class="doc"><b>Résumé</b><span class="lines" aria-hidden="true"></span><a href="mailto:cadenaedgar19@gmail.com?subject=R%C3%A9sum%C3%A9%20request">Request a copy<span class="sr"> of my résumé</span></a></li>
+      <li class="doc"><b>Recommendation letters</b><span class="lines" aria-hidden="true"></span><a href="mailto:cadenaedgar19@gmail.com?subject=Recommendation%20letters%20request">Request a copy<span class="sr"> of my recommendation letters</span></a></li>
+      <li class="doc"><b>Certificates</b><span class="lines" aria-hidden="true"></span><a href="mailto:cadenaedgar19@gmail.com?subject=Certificates%20request">Request a copy<span class="sr"> of my certificates</span></a></li>
+      <li class="doc"><b>Academic papers and projects</b><span class="lines" aria-hidden="true"></span><a href="mailto:cadenaedgar19@gmail.com?subject=Academic%20papers%20request">Request a copy<span class="sr"> of my academic papers and projects</span></a></li>
+      <li class="doc"><b>Cybersecurity lab documentation</b><span class="lines" aria-hidden="true"></span><a href="mailto:cadenaedgar19@gmail.com?subject=Lab%20documentation%20request">Request a copy<span class="sr"> of my lab documentation</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="band red" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact">
+    <div>
+      <h2 id="contact-h">Get in touch</h2>
+      <p class="say">Reach me by email or phone, or connect on LinkedIn.</p>
+    </div>
+    <dl class="cl">
+      <div class="wide"><dt>Email</dt><dd><a id="email" href="mailto:cadenaedgar19@gmail.com">cadenaedgar19@gmail.com</a><button class="copy" type="button" data-copy="cadenaedgar19@gmail.com">Copy email</button><span class="sr" role="status" id="copy-status"></span></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+17609818852">760-981-8852</a></dd></div>
+      <div><dt>Location</dt><dd>Katy, TX</dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/edgar-cadena-94702b335/" target="_blank" rel="noopener">edgar-cadena</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/cadenaedgar19-collab" target="_blank" rel="noopener">cadenaedgar19-collab</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in wrap">
+    <p>© 2026 Edgar Cadena</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+{
+  const btn = document.querySelector('.copy');
+  const out = document.getElementById('copy-status');
+  const mail = document.getElementById('email');
+  if (btn && out && mail) {
+    let timer = 0;
+    const say = msg => {
+      btn.textContent = msg;
+      out.textContent = msg;
+      clearTimeout(timer);
+      timer = setTimeout(() => { btn.textContent = 'Copy email'; }, 2400);
+    };
+    const pick = () => {
+      const range = document.createRange();
+      range.selectNodeContents(mail);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      say('Email selected');
+    };
+    btn.addEventListener('click', () => {
+      try {
+        navigator.clipboard.writeText(btn.dataset.copy).then(() => say('Copied'), pick);
+      } catch (e) {
+        pick();
+      }
+    });
+  }
+}
+</script>
+</body>
+</html>
